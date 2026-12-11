@@ -9,19 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedTreinamentoGerenteRouteImport } from './routes/_authenticated/treinamento-gerente'
-import { Route as AuthenticatedRevisaoDoDiaRouteImport } from './routes/_authenticated/revisao-do-dia'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as AuthenticatedTopicoTopicIdRouteImport } from './routes/_authenticated/topico.$topicId'
+import { Route as AuthenticatedRevisaoDoDiaRouteImport } from './routes/_authenticated/revisao-do-dia'
+import { Route as AuthenticatedTreinamentoGerenteRouteImport } from './routes/_authenticated/treinamento-gerente'
 import { Route as AuthenticatedAdminAvaliacoesRouteImport } from './routes/_authenticated/admin.avaliacoes'
+import { Route as AuthenticatedTopicoTopicIdRouteImport } from './routes/_authenticated/topico.$topicId'
 
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -29,8 +28,9 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -38,27 +38,21 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedTreinamentoGerenteRoute =
-  AuthenticatedTreinamentoGerenteRouteImport.update({
-    id: '/treinamento-gerente',
-    path: '/treinamento-gerente',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRevisaoDoDiaRoute =
   AuthenticatedRevisaoDoDiaRouteImport.update({
     id: '/revisao-do-dia',
     path: '/revisao-do-dia',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedTopicoTopicIdRoute =
-  AuthenticatedTopicoTopicIdRouteImport.update({
-    id: '/topico/$topicId',
-    path: '/topico/$topicId',
+const AuthenticatedTreinamentoGerenteRoute =
+  AuthenticatedTreinamentoGerenteRouteImport.update({
+    id: '/treinamento-gerente',
+    path: '/treinamento-gerente',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdminAvaliacoesRoute =
@@ -66,6 +60,12 @@ const AuthenticatedAdminAvaliacoesRoute =
     id: '/avaliacoes',
     path: '/avaliacoes',
     getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedTopicoTopicIdRoute =
+  AuthenticatedTopicoTopicIdRouteImport.update({
+    id: '/topico/$topicId',
+    path: '/topico/$topicId',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -142,11 +142,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -156,11 +156,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/': {
@@ -170,11 +170,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/treinamento-gerente': {
-      id: '/_authenticated/treinamento-gerente'
-      path: '/treinamento-gerente'
-      fullPath: '/treinamento-gerente'
-      preLoaderRoute: typeof AuthenticatedTreinamentoGerenteRouteImport
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/revisao-do-dia': {
@@ -184,18 +184,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRevisaoDoDiaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/topico/$topicId': {
-      id: '/_authenticated/topico/$topicId'
-      path: '/topico/$topicId'
-      fullPath: '/topico/$topicId'
-      preLoaderRoute: typeof AuthenticatedTopicoTopicIdRouteImport
+    '/_authenticated/treinamento-gerente': {
+      id: '/_authenticated/treinamento-gerente'
+      path: '/treinamento-gerente'
+      fullPath: '/treinamento-gerente'
+      preLoaderRoute: typeof AuthenticatedTreinamentoGerenteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/avaliacoes': {
@@ -204,6 +197,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/avaliacoes'
       preLoaderRoute: typeof AuthenticatedAdminAvaliacoesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/topico/$topicId': {
+      id: '/_authenticated/topico/$topicId'
+      path: '/topico/$topicId'
+      fullPath: '/topico/$topicId'
+      preLoaderRoute: typeof AuthenticatedTopicoTopicIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
