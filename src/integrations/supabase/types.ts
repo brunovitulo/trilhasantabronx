@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -18,17 +18,18 @@ export type Database = {
         Row: {
           completed_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           review_date: string
           review_key: string
           score_correct: number | null
           score_total: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           review_date?: string
           review_key: string
           score_correct?: number | null
@@ -38,7 +39,7 @@ export type Database = {
         Update: {
           completed_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           review_date?: string
           review_key?: string
           score_correct?: number | null
@@ -55,6 +56,7 @@ export type Database = {
           task_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -83,6 +85,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_at?: string | null
@@ -112,15 +115,16 @@ export type Database = {
           approved_by: string | null
           created_at: string
           generated_at: string
-          questions: Json
+          questions: NonNullable<Json>
           subcategory_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_by?: string | null
           created_at?: string
           generated_at?: string
-          questions: Json
+          questions: NonNullable<Json>
           subcategory_key: string
           updated_at?: string
         }
@@ -128,7 +132,7 @@ export type Database = {
           approved_by?: string | null
           created_at?: string
           generated_at?: string
-          questions?: Json
+          questions?: NonNullable<Json>
           subcategory_key?: string
           updated_at?: string
         }
@@ -146,6 +150,7 @@ export type Database = {
           submission_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer_text?: string
           created_at?: string
@@ -193,6 +198,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           general_feedback?: string | null
@@ -225,7 +231,7 @@ export type Database = {
       }
       practice_attempts: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           correct_count: number
           created_at: string
           id: string
@@ -233,8 +239,9 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers: Json
+          answers: NonNullable<Json>
           correct_count: number
           created_at?: string
           id?: string
@@ -243,7 +250,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           correct_count?: number
           created_at?: string
           id?: string
@@ -267,6 +274,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           created_at?: string
@@ -309,6 +317,7 @@ export type Database = {
           subcategory_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           core_name?: string | null
           created_at?: string
@@ -344,18 +353,19 @@ export type Database = {
           image_url: string | null
           name: string | null
           price: string | null
-          specs: Json
+          specs: NonNullable<Json>
           summary: string | null
           updated_by: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           error?: string | null
           fetched_at?: string
           image_url?: string | null
           name?: string | null
           price?: string | null
-          specs?: Json
+          specs?: NonNullable<Json>
           summary?: string | null
           updated_by?: string | null
           url: string
@@ -366,7 +376,7 @@ export type Database = {
           image_url?: string | null
           name?: string | null
           price?: string | null
-          specs?: Json
+          specs?: NonNullable<Json>
           summary?: string | null
           updated_by?: string | null
           url?: string
@@ -388,6 +398,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cycle?: number
@@ -429,6 +440,7 @@ export type Database = {
           progress_reset_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           blocked_reason?: string | null
@@ -462,6 +474,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           completed_at?: string | null
@@ -499,6 +512,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number
           created_at?: string
@@ -536,6 +550,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -586,12 +601,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -615,11 +630,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -640,11 +655,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -665,11 +680,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -682,11 +697,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
